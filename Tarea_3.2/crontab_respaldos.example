@@ -1,0 +1,22 @@
+# ==============================================================================
+# Archivo: crontab_respaldos.example
+# Ubicación en servidor: /etc/cron.d/respaldos_novatech
+# Permisos requeridos:   chmod 644 /etc/cron.d/respaldos_novatech (owner root:root)
+# Descripción: Programación automática de respaldos según política RTO/RPO
+# ==============================================================================
+
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+MAILTO=root
+
+# 1. Respaldo COMPLETO (Full) todos los domingos a las 02:00 AM
+0 2 * * 0 root /usr/local/sbin/backup.sh full >> /var/log/respaldos/cron_respaldos.log 2>&1
+
+# 2. Respaldo INCREMENTAL diario de lunes a sábado a las 02:00 AM
+0 2 * * 1-6 root /usr/local/sbin/backup.sh incremental >> /var/log/respaldos/cron_respaldos.log 2>&1
+
+# 3. Respaldo DIFERENCIAL de mitad de semana (miércoles a las 14:00 PM)
+0 14 * * 3 root /usr/local/sbin/backup.sh diferencial >> /var/log/respaldos/cron_respaldos.log 2>&1
+
+# 4. Reporte semanal de cuotas de disco (lunes a las 07:30 AM)
+30 7 * * 1 root /usr/sbin/repquota -aug > /var/log/respaldos/reporte_cuotas_semanal.txt 2>&1

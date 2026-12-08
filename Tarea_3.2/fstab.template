@@ -1,0 +1,12 @@
+# ==============================================================================
+# Plantilla: fstab.template
+# Descripción: Entradas de ejemplo para /etc/fstab en Ubuntu Server 24.04 LTS
+#              con soporte de ACLs, cuotas por usuario/grupo y disco de respaldos.
+# NOTA: Reemplace los UUID reales obtenidos mediante el comando: sudo blkid
+# ==============================================================================
+
+# Disco 2 (2 GB) - Datos departamentales con ACLs y Cuotas de usuario y grupo
+UUID=REEMPLAZAR-UUID-SDB1  /srv/departamentos  ext4  defaults,acl,usrquota,grpquota  0  2
+
+# Disco 3 (2 GB) - Medio secundario dedicado a respaldos automatizados
+UUID=REEMPLAZAR-UUID-SDC1  /mnt/respaldos      ext4  defaults,noatime                0  2

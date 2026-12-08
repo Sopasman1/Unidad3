@@ -1,0 +1,17 @@
+# ==============================================================================
+# Archivo: exports
+# Ubicación en servidor: /etc/exports
+# Descripción: Exportaciones NFSv4 sobre el volumen RAID 5 (/srv/nas_raid5)
+#              Unidad 3 / Tarea 3.3 — NovaTech S.A. de C.V.
+# Aplicar cambios: sudo exportfs -rav
+# Verificar:       showmount -e localhost
+# ==============================================================================
+
+# Carpeta compartida general en red local (lectura/escritura)
+/srv/nas_raid5/compartido       192.168.0.0/16(rw,sync,no_subtree_check) 127.0.0.1(rw,sync,no_subtree_check)
+
+# Carpeta de Operaciones accesible por red local (lectura/escritura)
+/srv/nas_raid5/operaciones_nas  192.168.0.0/16(rw,sync,no_subtree_check) 127.0.0.1(rw,sync,no_subtree_check)
+
+# Carpeta de Auditoría en modo solo lectura sobre la red local
+/srv/nas_raid5/finanzas_nas     192.168.0.0/16(ro,sync,no_subtree_check) 127.0.0.1(ro,sync,no_subtree_check)

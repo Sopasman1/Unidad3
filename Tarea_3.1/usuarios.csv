@@ -1,0 +1,8 @@
+usuario,nombre_completo,grupo_primario,grupos_secundarios,password_temporal,fecha_expiracion,horario_clave
+aperez,Ana Perez,sistemas,"soporte_remoto,respaldos",TempSist#2026,2027-12-31,sistemas
+rnavarro,Roberto Navarro,sistemas,soporte_remoto,TempSist#2026,2027-12-31,sistemas
+mgarcia,Maria Garcia,finanzas,auditores,TempFin#2026,2027-12-31,finanzas
+clopez,Carlos Lopez,finanzas,,TempFin#2026,2027-12-31,finanzas
+jramirez,Jorge Ramirez,operaciones,respaldos,TempOper#2026,2027-12-31,operaciones
+amendoza,Andrea Mendoza,operaciones,,TempOper#2026,2027-12-31,operaciones
+bcastillo,Bruno Castillo,finanzas,auditores,TempBeca#2026,2027-03-31,becarios
